@@ -1,0 +1,26 @@
+{{define "content"}}
+<section class="card">
+  <h1>{{.S.LoginTitle}}</h1>
+  {{if .Flash}}<div class="notice">{{.Flash}}</div>{{end}}
+  {{if .Error}}<div class="error-banner" role="alert">{{.Error}}</div>{{end}}
+  <form method="post" action="/login" autocomplete="on" novalidate>
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <label for="username">{{.S.Username}}</label>
+    <input id="username" name="username" type="text" value="{{.Username}}" autocomplete="username" required>
+    <label for="password">{{.S.Password}}</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <label class="check"><input type="checkbox" name="remember" value="1"> {{.S.RememberMe}}</label>
+    <button type="submit" class="primary">{{.S.LoginButton}}</button>
+  </form>
+  <div class="links">
+    <span>{{.S.NoAccount}} <a href="/register">{{.S.RegisterLink}}</a></span>
+    <a href="/forgot">{{.S.ForgotLink}}</a>
+  </div>
+</section>
+<script>
+document.querySelector('form').addEventListener('submit', function (e) {
+  var b = e.target.querySelector('button[type=submit]');
+  b.disabled = true; b.textContent = '…';
+});
+</script>
+{{end}}

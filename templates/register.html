@@ -1,0 +1,44 @@
+{{define "content"}}
+<section class="card">
+  <h1>{{.S.RegisterTitle}}</h1>
+  <p class="note">{{.S.InviteNote}}</p>
+  {{if .Error}}<div class="error-banner" role="alert">{{.Error}}</div>{{end}}
+  <form method="post" action="/register" autocomplete="on" novalidate>
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+
+    <label for="username">{{.S.Username}}</label>
+    <input id="username" name="username" type="text" value="{{.Username}}" autocomplete="username" required>
+    {{if .ErrUsername}}<p class="field-error">{{.ErrUsername}}</p>{{else}}<p class="hint">{{.S.UsernameHint}}</p>{{end}}
+
+    <label for="email">{{.S.Email}}</label>
+    <input id="email" name="email" type="email" value="{{.Email}}" autocomplete="email" required>
+    {{if .ErrEmail}}<p class="field-error">{{.ErrEmail}}</p>{{end}}
+
+    <label for="password">{{.S.Password}}</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" required>
+    {{if .ErrPassword}}<p class="field-error">{{.ErrPassword}}</p>{{else}}<p class="hint">{{.S.PasswordHint}}</p>{{end}}
+
+    <label for="password2">{{.S.PasswordConfirm}}</label>
+    <input id="password2" name="password2" type="password" autocomplete="new-password" required>
+    {{if .ErrPassword2}}<p class="field-error">{{.ErrPassword2}}</p>{{end}}
+
+    <label for="invite">{{.S.InviteCode}}</label>
+    <input id="invite" name="invite" type="text" value="{{.Invite}}" autocomplete="off" required>
+    {{if .ErrInvite}}<p class="field-error">{{.ErrInvite}}</p>{{end}}
+
+    <label class="check"><input type="checkbox" name="agree" value="1"{{if .Agree}} checked{{end}}> <span>{{.S.AgreePre}}<a href="/terms" target="_blank" rel="noopener">{{.S.TermsWord}}</a>{{.S.AgreeMid}}<a href="/terms#privacy" target="_blank" rel="noopener">{{.S.PrivacyWord}}</a>{{.S.AgreePost}}</span></label>
+    {{if .ErrAgree}}<p class="field-error">{{.ErrAgree}}</p>{{end}}
+
+    <button type="submit" class="primary">{{.S.RegisterButton}}</button>
+  </form>
+  <div class="links">
+    <span>{{.S.HasAccount}} <a href="/login">{{.S.LoginLink}}</a></span>
+  </div>
+</section>
+<script>
+document.querySelector('form').addEventListener('submit', function (e) {
+  var b = e.target.querySelector('button[type=submit]');
+  b.disabled = true; b.textContent = '…';
+});
+</script>
+{{end}}

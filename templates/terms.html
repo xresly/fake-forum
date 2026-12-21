@@ -1,0 +1,12 @@
+{{define "content"}}
+<section class="card">
+  <h1>{{.S.TermsTitle}}</h1>
+  <div class="doc">{{.TermsBody}}</div>
+  <h1 id="privacy" class="doc-second">{{.S.PrivacyTitle}}</h1>
+  <div class="doc">{{.PrivacyBody}}</div>
+  <div class="links">
+    <a href="/register">{{.S.BackToRegister}}</a>
+    <a href="/login">{{.S.BackToLogin}}</a>
+  </div>
+</section>
+{{end}}

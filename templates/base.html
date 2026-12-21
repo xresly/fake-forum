@@ -1,0 +1,31 @@
+{{define "base"}}<!DOCTYPE html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{.Title}} - {{.Name}}</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/static/style.css">
+<style>:root{--accent: {{.Accent}};}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">{{.Name}}</a>
+    <span class="tagline">{{.S.Tagline}}</span>
+  </div>
+</header>
+<main class="wrap">
+{{template "content" .}}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; {{.Year}} {{.Name}}</span>
+    <span class="sep">·</span>
+    <span>{{.S.FooterNote}}</span>
+  </div>
+</footer>
+</body>
+</html>
+{{end}}
