@@ -459,7 +459,7 @@ func withLog(next http.Handler) http.Handler {
 func main() {
 	flag.StringVar(&cfg.addr, "addr", "127.0.0.1:8081", "listen address")
 	flag.StringVar(&cfg.name, "name", "Members Forum", "forum display name")
-	flag.StringVar(&cfg.lang, "lang", "ja", "language: ja, en or zh")
+	flag.StringVar(&cfg.lang, "lang", "ja", "language: ja, en, zh or zh-TW")
 	flag.StringVar(&cfg.accent, "accent", "#b08d57", "accent colour (CSS hex)")
 	flag.StringVar(&cfg.icondir, "icondir", "", "directory with favicon.ico / apple-touch-icon.png / icon-512.png")
 	flag.Parse()
